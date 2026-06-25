@@ -1,13 +1,14 @@
 # AI SQL Agent
 
-A local AI SQL agent that uses Ollama and LangChain to answer questions about the Chinook SQLite sample database.
+A local AI SQL assistant that uses Ollama, Llama, and SQLite to answer questions about the Chinook sample database.
 
 ## Features
 
 - Runs locally with Ollama
 - Uses the free Llama model
 - Connects to the Chinook SQLite database
-- Shows the generated SQL queries in the terminal with `verbose=True`
+- Shows the generated SQL query and final answer
+- Blocks non-SELECT SQL statements for safer local querying
 
 ## Requirements
 
@@ -53,6 +54,21 @@ Which artist has the most albums?
 ```
 
 Type `exit` to quit.
+
+Example output:
+
+```text
+SQL:
+SELECT T1.Name, COUNT(T2.AlbumId) AS AlbumCount
+FROM Artist AS T1
+INNER JOIN Album AS T2 ON T1.ArtistId = T2.ArtistId
+GROUP BY T1.Name
+ORDER BY AlbumCount DESC
+LIMIT 1
+
+Answer:
+Iron Maiden has the most albums.
+```
 
 ## Project Files
 
