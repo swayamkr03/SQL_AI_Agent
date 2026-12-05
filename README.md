@@ -70,8 +70,19 @@ Answer:
 Iron Maiden has the most albums.
 ```
 
+## Use it as an AI agent skill
+
+This project is also available as an agent skill for Claude Code, Cursor, Codex and
+other agents that support `SKILL.md`. It works with any SQLite database, not just
+Chinook, and needs no Ollama or local model because your agent writes the SQL. The
+same SELECT-only safety applies.
+
+- Get it free on Agensi: https://www.agensi.io/skills/sqlite-query-agent
+- Source: [`agent-skill/sqlite-query-agent`](agent-skill/sqlite-query-agent)
+
 ## Project Files
 
 - `app.py` - Main Python app
 - `Chinook_Sqlite.sqlite` - Local SQLite sample database
 - `requirements.txt` - Python dependencies
+- `agent-skill/sqlite-query-agent/` - Agent skill version (SKILL.md + read-only query script)
